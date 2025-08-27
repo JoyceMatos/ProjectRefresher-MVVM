@@ -8,13 +8,29 @@
 import UIKit
 
 class GFButton: UIButton {
-
-    /*
-    // Only override draw() if you perform custom drawing.
-    // An empty implementation adversely affects performance during animation.
-    override func draw(_ rect: CGRect) {
-        // Drawing code
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        
+        configure()
     }
-    */
-
+    
+    // Initializer via Storyboard
+    // NOTE: Storyboard is not currently in use but init is required
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    init(backgroundColor: UIColor, title: String) {
+        super.init(frame: .zero)
+        
+        self.backgroundColor = backgroundColor
+        self.setTitle(title, for: .normal)
+    }
+    
+    private func configure() {
+        layer.cornerRadius = 10
+        titleLabel?.backgroundColor = .white
+        titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        translatesAutoresizingMaskIntoConstraints = false
+    }
 }
