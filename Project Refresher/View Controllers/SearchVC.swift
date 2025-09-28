@@ -30,7 +30,7 @@ class SearchVC: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        navigationController?.isNavigationBarHidden = true
+        navigationController?.setNavigationBarHidden(true, animated: true)
     }
     
     func createDismissKeyboardTapGesture() {
@@ -44,11 +44,11 @@ class SearchVC: UIViewController {
             return
         }
         
-        let followerListVC = FollowerListVC()
-        followerListVC.username = usernameTextfield.text
-        followerListVC.title = usernameTextfield.text
+        let followersListVC = FollowersListVC()
+        followersListVC.username = usernameTextfield.text
+        followersListVC.title = usernameTextfield.text
         
-        navigationController?.pushViewController(followerListVC, animated: true)
+        navigationController?.pushViewController(followersListVC, animated: true)
     }
     
     func configureLogoImageView() {
