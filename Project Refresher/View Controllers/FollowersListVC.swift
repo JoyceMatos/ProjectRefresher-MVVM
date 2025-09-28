@@ -19,7 +19,7 @@ class FollowersListVC: UIViewController {
         
         NetworkManager.shared.getFollowers(for: username, page: 1) { followers, error in
             guard let followers = followers else {
-                self.presentGFAlertOnMainThread(title: "Error", message: error ?? "Error Message", buttonTitle: "OK")
+                self.presentGFAlertOnMainThread(title: "Error", message: error?.rawValue ?? "Error Message", buttonTitle: "OK")
                 return
             }
             
