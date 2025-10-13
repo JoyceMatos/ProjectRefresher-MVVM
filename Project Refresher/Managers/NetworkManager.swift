@@ -5,6 +5,7 @@
 //  Created by Joyce on 9/27/25.
 //
 
+import UIKit
 import Foundation
 
 /// Pros/Cons of Singletons
@@ -17,6 +18,7 @@ import Foundation
 class NetworkManager {
     static let shared = NetworkManager()
     let baseURL = "https://api.github.com/users/"
+    let cache = NSCache<NSString, UIImage>()
     
     private init() {}
     

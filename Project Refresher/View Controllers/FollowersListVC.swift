@@ -14,6 +14,8 @@ class FollowersListVC: UIViewController {
     
     var username: String!
     var followers: [Follower] = []
+    var page = 1
+    var hasMoreFollowers = true
     var collectionView: UICollectionView!
     var dataSource: UICollectionViewDiffableDataSource<Section, Follower>!
     
@@ -23,7 +25,7 @@ class FollowersListVC: UIViewController {
         configureViewController()
         configureCollectionView()
         configureDataSource()
-        getFollowers()
+        getFollowers(username: username, page: page)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -40,21 +42,32 @@ class FollowersListVC: UIViewController {
     
     func configureCollectionView() {
         collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: UIHelper.createThreeColumnFlowLayout(in: view))
-        view.addSubview(collectionView)
-        collectionView.backgroundColor = .systemBackground
+        collectionView.delegate = self
         
+        view.addSubview(collectionView)
+        
+        collectionView.backgroundColor = .systemBackground
         collectionView.register(FollowerCell.self, forCellWithReuseIdentifier: FollowerCell.resuseID)
     }
     
     // MARK: - Fetch Followers
-    func getFollowers() {
-        // NOTE: - [weak self] --> capture list
+    func getFollowers(username: String, page: Int) {
+        showLoadingView()
         
-        NetworkManager.shared.getFollowers(for: username, page: 1) { [weak self] result in
+        // NOTE: - [weak self] --> capture list
+        NetworkManager.shared.getFollowers(for: username, page: page) { [weak self] result in
             guard let self = self else { return }
+            
+            self.dismissLoadingView()
+            
             switch result {
             case .success(let followers):
-                self.followers = followers
+                // NOTE: - Same limit we added in the network query
+                if followers.count < 100 {
+                    self.hasMoreFollowers = false
+                }
+                
+                self.followers.append(contentsOf: followers)
                 self.updateData()
             case .failure(let error):
                 self.presentGFAlertOnMainThread(title: "Error", message: error.rawValue, buttonTitle: "OK")
@@ -79,5 +92,26 @@ class FollowersListVC: UIViewController {
         DispatchQueue.main.async {
             self.dataSource.apply(snapshot, animatingDifferences: true)
         }
+    }
+}
+
+extension FollowersListVC: UICollectionViewDelegate {
+    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
+        let offsetY = scrollView.contentOffset.y
+        let contentHeight = scrollView.contentSize.height
+        let height = scrollView.frame.size.height
+        
+        // NOTE: - For inifinite scroll perception try: if offsetY > (contentHeight - height)/2
+        if offsetY > contentHeight - height {
+            guard hasMoreFollowers else { return }
+            
+            // Increment page if we have more followers and fetch additional followers
+            page += 1
+            getFollowers(username: username, page: page)
+        }
+        
+        print("Offset Y: \(offsetY)")
+        print("Content Height: \(contentHeight)")
+        print("Height: \(height)")
     }
 }
