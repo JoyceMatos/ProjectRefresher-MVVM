@@ -1,5 +1,5 @@
 //
-//  ErrorMessage.swift
+//  GFError.swift
 //  Project Refresher
 //
 //  Created by Joyce on 9/28/25.
