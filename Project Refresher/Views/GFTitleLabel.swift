@@ -31,7 +31,7 @@ class GFTitleLabel: UILabel {
         textColor = .label
         adjustsFontSizeToFitWidth = true
         minimumScaleFactor = 0.9
-        numberOfLines = 0 
+//        numberOfLines = 0 
         lineBreakMode = .byTruncatingTail
         translatesAutoresizingMaskIntoConstraints = false
     }
