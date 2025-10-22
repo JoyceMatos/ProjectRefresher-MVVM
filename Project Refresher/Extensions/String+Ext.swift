@@ -7,6 +7,7 @@
 
 import Foundation
 
+// NOTE: - This file is not being used anywhere since our date's decoding stratefy is iso8601. Just nice to have for future projects if needed.
 extension String {
     func convertToDate() -> Date? {
         let dateFormatter = DateFormatter()
