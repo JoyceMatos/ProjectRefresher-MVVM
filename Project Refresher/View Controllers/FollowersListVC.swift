@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol FollowerListVCDelegate: class {
+    func didRequestFollowers(for username: String)
+}
+
 class FollowersListVC: UIViewController {
     enum Section {
         case main
@@ -21,7 +25,7 @@ class FollowersListVC: UIViewController {
     
     var collectionView: UICollectionView!
     var dataSource: UICollectionViewDiffableDataSource<Section, Follower>!
-    
+        
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -122,6 +126,7 @@ extension FollowersListVC: UICollectionViewDelegate {
         let followers = activeArray[indexPath.item]
         
         let destinationVC = UserInfoVC()
+        destinationVC.delegate = self
         destinationVC.username = followers.login
         let navigationController = UINavigationController(rootViewController: destinationVC)
         present(navigationController, animated: true)
@@ -158,5 +163,16 @@ extension FollowersListVC: UISearchResultsUpdating, UISearchBarDelegate {
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
         isSearching = false
         updateData(on: followers)
+    }
+}
+
+extension FollowersListVC:FollowerListVCDelegate {
+    func didRequestFollowers(for username: String) {
+        self.username = username
+        page = 1
+        title = username
+        followers.removeAll()
+        collectionView.setContentOffset(.zero, animated: true)
+        getFollowers(username: username, page: page)
     }
 }
