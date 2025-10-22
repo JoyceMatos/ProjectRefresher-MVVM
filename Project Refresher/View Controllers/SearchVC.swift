@@ -30,11 +30,12 @@ class SearchVC: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
+        usernameTextfield.text = nil
         navigationController?.setNavigationBarHidden(true, animated: true)
     }
     
     func createDismissKeyboardTapGesture() {
-        let tap = UITapGestureRecognizer(target: self.view, action: #selector(UIView.endEditing))
+        let tap = UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing))
         view.addGestureRecognizer(tap)
     }
     
@@ -44,10 +45,9 @@ class SearchVC: UIViewController {
             return
         }
         
-        let followersListVC = FollowersListVC()
-        followersListVC.username = usernameTextfield.text
-        followersListVC.title = usernameTextfield.text
+        usernameTextfield.resignFirstResponder()
         
+        let followersListVC = FollowersListVC(username: usernameTextfield.text ?? "")
         navigationController?.pushViewController(followersListVC, animated: true)
     }
     
