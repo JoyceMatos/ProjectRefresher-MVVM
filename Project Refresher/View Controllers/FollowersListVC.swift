@@ -22,6 +22,7 @@ class FollowersListVC: GFDataLoadingVC {
     var page = 1
     var hasMoreFollowers = true
     var isSearching = false
+    var isLoadingMoreFollowers = false
     
     var collectionView: UICollectionView!
     var dataSource: UICollectionViewDiffableDataSource<Section, Follower>!
@@ -57,6 +58,7 @@ class FollowersListVC: GFDataLoadingVC {
     // MARK: - Fetch Followers
     func getFollowers(username: String, page: Int) {
         showLoadingView()
+        isLoadingMoreFollowers = true
         
         // NOTE: - [weak self] --> capture list
         NetworkManager.shared.getFollowers(for: username, page: page) { [weak self] result in
@@ -83,6 +85,8 @@ class FollowersListVC: GFDataLoadingVC {
             case .failure(let error):
                 self.presentGFAlertOnMainThread(title: "Error", message: error.rawValue, buttonTitle: "OK")
             }
+            
+            self.isLoadingMoreFollowers = false
         }
     }
     
@@ -179,7 +183,7 @@ extension FollowersListVC: UICollectionViewDelegate {
         
         // NOTE: - For inifinite scroll perception try: if offsetY > (contentHeight - height)/2
         if offsetY > contentHeight - height {
-            guard hasMoreFollowers else { return }
+            guard hasMoreFollowers, !isLoadingMoreFollowers else { return }
             
             // Increment page if we have more followers and fetch additional followers
             page += 1
