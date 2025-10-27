@@ -64,6 +64,7 @@ class FollowersListVC: GFDataLoadingVC {
             do {
                 let followers = try await NetworkManager.shared.getFollowers(for: username, page: page)
                 updateUI(with: followers)
+                isLoadingMoreFollowers = false
                 dismissLoadingView()
             } catch {
                 // Handle errors
@@ -73,6 +74,7 @@ class FollowersListVC: GFDataLoadingVC {
                     presentDefaultError()
                 }
                 
+                isLoadingMoreFollowers = false
                 dismissLoadingView()
             }
         }
