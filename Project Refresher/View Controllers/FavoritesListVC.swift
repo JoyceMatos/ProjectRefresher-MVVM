@@ -35,6 +35,8 @@ class FavoritesListVC: GFDataLoadingVC {
     func configureTableView() {
         view.addSubview(tableView)
         
+        tableView.removeExcessCells()
+        
         tableView.frame = view.bounds
         tableView.rowHeight = 80
         tableView.delegate = self
