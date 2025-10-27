@@ -107,6 +107,10 @@ extension FavoritesListVC: UITableViewDataSource, UITableViewDelegate {
                 favorites.remove(at: indexPath.row)
                 tableView.deleteRows(at: [indexPath], with: .left)
                 
+                if favorites.isEmpty {
+                    showEmptyStateView(with: "No favorites?\n Add one in the follower screen.", in: view)
+                }
+                
                 return
             }
             
