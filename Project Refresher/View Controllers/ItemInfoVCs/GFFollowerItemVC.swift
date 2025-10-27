@@ -25,7 +25,7 @@ class GFFollowerItemVC: GFItemInfoVC {
         itemInfoViewOne.set(itemInfoType: .followers, with: user.followers)
         itemInfoViewTwo.set(itemInfoType: .following, with: user.following)
         
-        actionButton.set(backgroundColor: .systemGreen, title: "Git Followers")
+        actionButton.set(color: .systemGreen, title: "Git Followers", systemImageName: "person.3")
     }
     
     // MARK: - Action Methods
