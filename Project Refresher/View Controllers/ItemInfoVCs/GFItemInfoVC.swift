@@ -10,7 +10,6 @@ import UIKit
 class GFItemInfoVC: UIViewController {
     
     var user: User!
-    weak var delegate: UserInfoVCDelegate!
     
     let stackView = UIStackView()
     let itemInfoViewOne = GFItemInfoView()

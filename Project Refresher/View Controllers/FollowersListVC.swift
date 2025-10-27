@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol FollowerListVCDelegate: class {
+protocol UserInfoVCDelegate: class {
     func didRequestFollowers(for username: String)
 }
 
@@ -22,6 +22,7 @@ class FollowersListVC: GFDataLoadingVC {
     var page = 1
     var hasMoreFollowers = true
     var isSearching = false
+    var isLoadingMoreFollowers = false
     
     var collectionView: UICollectionView!
     var dataSource: UICollectionViewDiffableDataSource<Section, Follower>!
@@ -57,6 +58,7 @@ class FollowersListVC: GFDataLoadingVC {
     // MARK: - Fetch Followers
     func getFollowers(username: String, page: Int) {
         showLoadingView()
+        isLoadingMoreFollowers = true
         
         // NOTE: - [weak self] --> capture list
         NetworkManager.shared.getFollowers(for: username, page: page) { [weak self] result in
@@ -83,6 +85,8 @@ class FollowersListVC: GFDataLoadingVC {
             case .failure(let error):
                 self.presentGFAlertOnMainThread(title: "Error", message: error.rawValue, buttonTitle: "OK")
             }
+            
+            self.isLoadingMoreFollowers = false
         }
     }
     
@@ -107,7 +111,6 @@ class FollowersListVC: GFDataLoadingVC {
     
     func configureSearchController() {
         let searchController = UISearchController()
-        searchController.searchBar.delegate = self
         searchController.searchResultsUpdater = self
         searchController.searchBar.placeholder = "Search for a username"
         navigationItem.searchController = searchController
@@ -180,7 +183,7 @@ extension FollowersListVC: UICollectionViewDelegate {
         
         // NOTE: - For inifinite scroll perception try: if offsetY > (contentHeight - height)/2
         if offsetY > contentHeight - height {
-            guard hasMoreFollowers else { return }
+            guard hasMoreFollowers, !isLoadingMoreFollowers else { return }
             
             // Increment page if we have more followers and fetch additional followers
             page += 1
@@ -189,31 +192,31 @@ extension FollowersListVC: UICollectionViewDelegate {
     }
 }
 
-extension FollowersListVC: UISearchResultsUpdating, UISearchBarDelegate {
+extension FollowersListVC: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
-        guard let filter = searchController.searchBar.text, !filter.isEmpty else { return }
+        guard let filter = searchController.searchBar.text, !filter.isEmpty else {
+            filteredFollowers.removeAll()
+            updateData(on: followers)
+            isSearching = false
+            
+            return
+        }
         
         isSearching = true
         
-        filteredFollowers = followers.filter { $0.login.lowercased().contains(filter.lowercased())
-        }
+        filteredFollowers = followers.filter { $0.login.lowercased().contains(filter.lowercased()) }
         
         updateData(on: filteredFollowers)
     }
-    
-    func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
-        isSearching = false
-        updateData(on: followers)
-    }
 }
 
-extension FollowersListVC:FollowerListVCDelegate {
+extension FollowersListVC: UserInfoVCDelegate {
     func didRequestFollowers(for username: String) {
         self.username = username
         page = 1
         title = username
         followers.removeAll()
-        collectionView.setContentOffset(.zero, animated: true)
+        collectionView.scrollToItem(at: IndexPath(item: 0, section: 0), at: .top, animated: true)
         getFollowers(username: username, page: page)
     }
 }
