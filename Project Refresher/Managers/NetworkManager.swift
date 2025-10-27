@@ -22,42 +22,43 @@ class NetworkManager {
     
     private init() {}
     
-    func getFollowers(for username: String, page: Int, completion: @escaping (Result<[Follower], GFError>)-> Void) {
-        let endpoint = baseURL + "\(username)/followers?per_page=100&page=\(page)" // The per page can be a variable
-        
-        guard let url = URL(string: endpoint) else {
-            completion(.failure(.invalidUsername))
-            return
-        }
-        
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
-            if let _ = error {
-                completion(.failure(.unableToComplete))
-            }
-            
-            guard let response = response as? HTTPURLResponse,
-            response.statusCode == 200 else {
-                completion(.failure(.invalidResponse))
-                return
-            }
-            
-            guard let data = data else {
-                completion(.failure(.invalidData))
-                return
-            }
-            
-            do {
-                let decoder = JSONDecoder()
-                decoder.keyDecodingStrategy = .convertFromSnakeCase
-                let followers = try decoder.decode([Follower].self, from: data)
-                completion(.success(followers))
-            } catch {
-                completion(.failure(.invalidData))
-            }
-        }
-        
-        task.resume()
-    }
+    // MARK: - Unstructured concurrency methods
+//    func getFollowers(for username: String, page: Int, completion: @escaping (Result<[Follower], GFError>)-> Void) {
+//        let endpoint = baseURL + "\(username)/followers?per_page=100&page=\(page)" // The per page can be a variable
+//        
+//        guard let url = URL(string: endpoint) else {
+//            completion(.failure(.invalidUsername))
+//            return
+//        }
+//        
+//        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+//            if let _ = error {
+//                completion(.failure(.unableToComplete))
+//            }
+//            
+//            guard let response = response as? HTTPURLResponse,
+//            response.statusCode == 200 else {
+//                completion(.failure(.invalidResponse))
+//                return
+//            }
+//            
+//            guard let data = data else {
+//                completion(.failure(.invalidData))
+//                return
+//            }
+//            
+//            do {
+//                let decoder = JSONDecoder()
+//                decoder.keyDecodingStrategy = .convertFromSnakeCase
+//                let followers = try decoder.decode([Follower].self, from: data)
+//                completion(.success(followers))
+//            } catch {
+//                completion(.failure(.invalidData))
+//            }
+//        }
+//        
+//        task.resume()
+//    }
     
     func getUserInfo(for username: String, completion: @escaping (Result<User, GFError>)-> Void) {
         let endpoint = baseURL + "\(username)"
@@ -128,4 +129,30 @@ class NetworkManager {
         
         task.resume()
     }
+    
+    // MARK: - Structured Concurrency Methods
+    func getFollowers(for username: String, page: Int) async throws -> [Follower] {
+        let endpoint = baseURL + "\(username)/followers?per_page=100&page=\(page)" // The per page can be a variable
+        
+        guard let url = URL(string: endpoint) else {
+            throw GFError.invalidUsername
+        }
+        
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        guard let response = response as? HTTPURLResponse,
+              response.statusCode == 200 else {
+            throw GFError.invalidResponse
+        }
+        
+        do {
+            // TODO: - Decoder can be refactored to be a global variable and keydecoding strategy can be set in the init
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            return try decoder.decode([Follower].self, from: data)
+        } catch {
+            throw GFError.invalidData
+        }
+    }
+    
 }

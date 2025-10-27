@@ -60,21 +60,39 @@ class FollowersListVC: GFDataLoadingVC {
         showLoadingView()
         isLoadingMoreFollowers = true
         
-        // NOTE: - [weak self] --> capture list
-        NetworkManager.shared.getFollowers(for: username, page: page) { [weak self] result in
-            guard let self = self else { return }
-            
-            self.dismissLoadingView()
-            
-            switch result {
-            case .success(let followers):
-                self.updateUI(with: followers)
-            case .failure(let error):
-                self.presentGFAlertOnMainThread(title: "Error", message: error.rawValue, buttonTitle: "OK")
+        Task {
+            do {
+                let followers = try await NetworkManager.shared.getFollowers(for: username, page: page)
+                updateUI(with: followers)
+                dismissLoadingView()
+            } catch {
+                // Handle errors
+                if let gfError = error as? GFError {
+                    presentGFAlert(title: "Error", message: gfError.rawValue, buttonTitle: "Ok")
+                } else {
+                    presentDefaultError()
+                }
+                
+                dismissLoadingView()
             }
-            
-            self.isLoadingMoreFollowers = false
         }
+        
+        /// [DEPRACATED] - No longer using unstructured concurrency. Keeping this here for future examples of the old way.
+        /// NOTE: - [weak self] --> capture list
+///        NetworkManager.shared.getFollowers(for: username, page: page) { [weak self] result in
+///            guard let self = self else { return }
+///
+///            self.dismissLoadingView()
+///
+///            switch result {
+///            case .success(let followers):
+///                self.updateUI(with: followers)
+///            case .failure(let error):
+///                self.presentGFAlertOnMainThread(title: "Error", message: error.rawValue, buttonTitle: "OK")
+///            }
+///
+///            self.isLoadingMoreFollowers = false
+///        }
     }
     
     // MARK: - Configuration Methods
