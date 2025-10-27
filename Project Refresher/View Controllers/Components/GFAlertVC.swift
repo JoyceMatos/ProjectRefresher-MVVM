@@ -8,11 +8,10 @@
 import UIKit
 
 class GFAlertVC: UIViewController {
-    
     let containerView = GFAlertContainerView()
     let titleLabel = GFTitleLabel(textAlignment: .center, fontSize: 20)
     let messageLabel = GFBodyLabel(textAlignment: .center)
-    let actionButton = GFButton(backgroundColor: .systemPink, title: "Ok")
+    let actionButton = GFButton(color: .systemPink, title: "Ok", systemImageName: "checkmark.circle")
 
     var alertTitle: String?
     var message: String?
@@ -42,6 +41,7 @@ class GFAlertVC: UIViewController {
         configureMessageLabel()
     }
     
+    // MARK: - Configuration Methods
     func configureContainerView() {
         view.addSubview(containerView)
         containerView.translatesAutoresizingMaskIntoConstraints = false
@@ -95,8 +95,8 @@ class GFAlertVC: UIViewController {
         ])
     }
     
+    // MARK: - Navigation Methods
     @objc func dismissVC() {
         dismiss(animated: true)
     }
-
 }

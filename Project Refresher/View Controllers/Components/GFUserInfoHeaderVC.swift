@@ -35,12 +35,14 @@ class GFUserInfoHeaderVC: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
     
+    // MARK: - Configuaration Methods
     func configureUIElements() {
-        downloadAvatarImage()
+        avatarImageView.downloadImage(fromURLString: user.avatarUrl)
         
         usernameLabel.text = user.login
         nameLabel.text = user.name ?? ""
         locationLabel.text = user.location ?? "No location"
+        
         bioLabel.text = user.bio ?? "No bio available"
         bioLabel.numberOfLines = 3
         bioLabel.lineBreakMode = .byTruncatingTail
@@ -95,15 +97,5 @@ class GFUserInfoHeaderVC: UIViewController {
             bioLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -padding),
             bioLabel.heightAnchor.constraint(equalToConstant: 90)
         ])
-    }
-    
-    func downloadAvatarImage() {
-        NetworkManager.shared.downloadImage(from: user.avatarUrl) { [weak self] image in
-            guard let self = self else { return }
-            
-            DispatchQueue.main.async {
-                self.avatarImageView.image = image
-            }
-        }
     }
 }

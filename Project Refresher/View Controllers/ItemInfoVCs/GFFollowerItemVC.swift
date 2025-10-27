@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol GFFollowerItemVCDelegate: class {
+protocol GFFollowerItemVCDelegate: AnyObject {
     func didTapGetFollowers(for user: User)
 }
 
@@ -20,13 +20,15 @@ class GFFollowerItemVC: GFItemInfoVC {
         configureItems()
     }
     
+    // MARK: - Configuartion Methods
     private func configureItems() {
         itemInfoViewOne.set(itemInfoType: .followers, with: user.followers)
         itemInfoViewTwo.set(itemInfoType: .following, with: user.following)
         
-        actionButton.set(backgroundColor: .systemGreen, title: "Git Followers")
+        actionButton.set(color: .systemGreen, title: "Git Followers", systemImageName: "person.3")
     }
     
+    // MARK: - Action Methods
     override func actionButtonTapped() {
         delegate.didTapGetFollowers(for: user)
     }

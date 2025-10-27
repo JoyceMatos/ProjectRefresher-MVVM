@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol GFRepoItemVCDelegate: class {
+protocol GFRepoItemVCDelegate: AnyObject {
     func didTapGitHubProfile(for user: User)
 }
 
@@ -20,13 +20,15 @@ class GFRepoItemVC: GFItemInfoVC {
         configureItems()
     }
     
+    // MARK: - Configuration Methods
     private func configureItems() {
         itemInfoViewOne.set(itemInfoType: .repo, with: user.publicRepos)
         itemInfoViewTwo.set(itemInfoType: .gists, with: user.publicGists)
         
-        actionButton.set(backgroundColor: .systemPurple, title: "Github Profile")
+        actionButton.set(color: .systemPurple, title: "Github Profile", systemImageName: "person")
     }
     
+    // MARK: - Action Methods
     override func actionButtonTapped() {
         delegate.didTapGitHubProfile(for: user)
     }

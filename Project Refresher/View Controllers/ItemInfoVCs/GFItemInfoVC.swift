@@ -8,7 +8,6 @@
 import UIKit
 
 class GFItemInfoVC: UIViewController {
-    
     var user: User!
     
     let stackView = UIStackView()
@@ -35,6 +34,7 @@ class GFItemInfoVC: UIViewController {
         configureActionButton()
     }
     
+    // MARK: - Configuration Methods
     private func configureBackgroundView() {
         view.layer.cornerRadius = 18
         view.backgroundColor = .secondarySystemBackground
@@ -51,9 +51,7 @@ class GFItemInfoVC: UIViewController {
     private func configureActionButton() {
         actionButton.addTarget(self, action: #selector(actionButtonTapped), for: .touchUpInside)
     }
-    
-    @objc func actionButtonTapped() { }
-    
+        
     private func layoutUI() {
         view.addSubview(stackView)
         view.addSubview(actionButton)
@@ -74,4 +72,7 @@ class GFItemInfoVC: UIViewController {
             actionButton.heightAnchor.constraint(equalToConstant: 44)
         ])
     }
+    
+    // MARK: - Action Methods
+    @objc func actionButtonTapped() { }
 }

@@ -8,10 +8,8 @@
 import UIKit
 
 class FavoritesListVC: GFDataLoadingVC {
-    
     let tableView = UITableView()
     var favorites: [Follower] = []
-    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -26,6 +24,7 @@ class FavoritesListVC: GFDataLoadingVC {
         getFavorites()
     }
     
+    // MARK: - Configuration Methods
     func configureViewController() {
         view.backgroundColor = .systemBackground
         title = "Favorites"
@@ -45,6 +44,7 @@ class FavoritesListVC: GFDataLoadingVC {
         tableView.register(FavoriteCell.self, forCellReuseIdentifier: FavoriteCell.resuseID)
     }
     
+    // MARK: - Fetch Methods
     func getFavorites() {
         showLoadingView()
         
@@ -54,23 +54,29 @@ class FavoritesListVC: GFDataLoadingVC {
             
             switch result {
             case .success(let favorites):
-                if favorites.isEmpty {
-                    showEmptyStateView(with: "No favorites?\n Add one in the follower screen.", in: self.view)
-                } else {
-                    self.favorites = favorites
-                    
-                    DispatchQueue.main.async {
-                        self.tableView.reloadData()
-                        self.view.bringSubviewToFront(self.tableView)
-                    }
-                }
+                self.updateUI(with: favorites)
             case .failure(let error):
                 self.presentGFAlertOnMainThread(title: "Something went wrong", message: error.rawValue, buttonTitle: "Ok")
             }
         }
     }
+    
+    // MARK: - UI Methods
+    func updateUI(with favorites: [Follower]) {
+        if favorites.isEmpty {
+            showEmptyStateView(with: "No favorites?\n Add one in the follower screen.", in: self.view)
+        } else {
+            self.favorites = favorites
+            
+            DispatchQueue.main.async {
+                self.tableView.reloadData()
+                self.view.bringSubviewToFront(self.tableView)
+            }
+        }
+    }
 }
 
+// MARK: - UITableViewDataSource + UITableViewDelegate Methods
 extension FavoritesListVC: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return favorites.count
