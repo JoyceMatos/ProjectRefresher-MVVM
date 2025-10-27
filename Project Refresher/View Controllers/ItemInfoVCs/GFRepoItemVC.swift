@@ -20,6 +20,7 @@ class GFRepoItemVC: GFItemInfoVC {
         configureItems()
     }
     
+    // MARK: - Configuration Methods
     private func configureItems() {
         itemInfoViewOne.set(itemInfoType: .repo, with: user.publicRepos)
         itemInfoViewTwo.set(itemInfoType: .gists, with: user.publicGists)
@@ -27,6 +28,7 @@ class GFRepoItemVC: GFItemInfoVC {
         actionButton.set(backgroundColor: .systemPurple, title: "Github Profile")
     }
     
+    // MARK: - Action Methods
     override func actionButtonTapped() {
         delegate.didTapGitHubProfile(for: user)
     }

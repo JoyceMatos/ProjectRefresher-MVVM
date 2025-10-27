@@ -90,7 +90,7 @@ class FollowersListVC: GFDataLoadingVC {
         }
     }
     
-    // MARK: - View Methods
+    // MARK: - Configuration Methods
     func configureViewController() {
         view.backgroundColor = .systemBackground
         navigationController?.navigationBar.prefersLargeTitles = true
@@ -136,6 +136,7 @@ class FollowersListVC: GFDataLoadingVC {
         }
     }
     
+    // MARK: - Action Methods
     @objc func addButtonTapped() {
         showLoadingView()
         
@@ -164,6 +165,7 @@ class FollowersListVC: GFDataLoadingVC {
     }
 }
 
+// MARK: - UICollectionViewDelegate Methods
 extension FollowersListVC: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let activeArray = isSearching ? filteredFollowers : followers
@@ -192,6 +194,7 @@ extension FollowersListVC: UICollectionViewDelegate {
     }
 }
 
+// MARK: - UISearchResults Methods
 extension FollowersListVC: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
         guard let filter = searchController.searchBar.text, !filter.isEmpty else {
@@ -210,6 +213,7 @@ extension FollowersListVC: UISearchResultsUpdating {
     }
 }
 
+// MARK: - UserInfoVCDelegate Methods
 extension FollowersListVC: UserInfoVCDelegate {
     func didRequestFollowers(for username: String) {
         self.username = username

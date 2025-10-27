@@ -34,11 +34,13 @@ class SearchVC: UIViewController {
         navigationController?.setNavigationBarHidden(true, animated: true)
     }
     
+    // MARK: - UI Methods
     func createDismissKeyboardTapGesture() {
         let tap = UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing))
         view.addGestureRecognizer(tap)
     }
     
+    // MARK: - Navigation Methods
     @objc func pushFollowerListVC() {
         guard isUsernameEntered else {
             presentGFAlertOnMainThread(title: "Empty Username", message: "Please enter a username. We need to know who to look for", buttonTitle: "Ok")
@@ -51,6 +53,7 @@ class SearchVC: UIViewController {
         navigationController?.pushViewController(followersListVC, animated: true)
     }
     
+    // MARK: - Configuration Methods
     func configureLogoImageView() {
         view.addSubview(logoImageView)
         logoImageView.translatesAutoresizingMaskIntoConstraints = false
@@ -91,6 +94,7 @@ class SearchVC: UIViewController {
     }
 }
 
+// MARK: - UITextFieldDelegate Methods
 extension SearchVC: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         pushFollowerListVC()

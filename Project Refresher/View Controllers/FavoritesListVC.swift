@@ -8,10 +8,8 @@
 import UIKit
 
 class FavoritesListVC: GFDataLoadingVC {
-    
     let tableView = UITableView()
     var favorites: [Follower] = []
-    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -26,6 +24,7 @@ class FavoritesListVC: GFDataLoadingVC {
         getFavorites()
     }
     
+    // MARK: - Configuration Methods
     func configureViewController() {
         view.backgroundColor = .systemBackground
         title = "Favorites"
@@ -45,6 +44,7 @@ class FavoritesListVC: GFDataLoadingVC {
         tableView.register(FavoriteCell.self, forCellReuseIdentifier: FavoriteCell.resuseID)
     }
     
+    // MARK: - Fetch Methods
     func getFavorites() {
         showLoadingView()
         
@@ -71,6 +71,7 @@ class FavoritesListVC: GFDataLoadingVC {
     }
 }
 
+// MARK: - UITableViewDataSource + UITableViewDelegate Methods
 extension FavoritesListVC: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return favorites.count

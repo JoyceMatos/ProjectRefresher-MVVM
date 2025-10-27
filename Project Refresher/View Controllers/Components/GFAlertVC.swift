@@ -8,7 +8,6 @@
 import UIKit
 
 class GFAlertVC: UIViewController {
-    
     let containerView = GFAlertContainerView()
     let titleLabel = GFTitleLabel(textAlignment: .center, fontSize: 20)
     let messageLabel = GFBodyLabel(textAlignment: .center)
@@ -42,6 +41,7 @@ class GFAlertVC: UIViewController {
         configureMessageLabel()
     }
     
+    // MARK: - Configuration Methods
     func configureContainerView() {
         view.addSubview(containerView)
         containerView.translatesAutoresizingMaskIntoConstraints = false
@@ -95,8 +95,8 @@ class GFAlertVC: UIViewController {
         ])
     }
     
+    // MARK: - Navigation Methods
     @objc func dismissVC() {
         dismiss(animated: true)
     }
-
 }

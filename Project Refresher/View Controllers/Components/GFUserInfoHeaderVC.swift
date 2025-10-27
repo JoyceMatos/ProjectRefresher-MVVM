@@ -35,12 +35,14 @@ class GFUserInfoHeaderVC: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
     
+    // MARK: - Configuaration Methods
     func configureUIElements() {
         downloadAvatarImage()
         
         usernameLabel.text = user.login
         nameLabel.text = user.name ?? ""
         locationLabel.text = user.location ?? "No location"
+        
         bioLabel.text = user.bio ?? "No bio available"
         bioLabel.numberOfLines = 3
         bioLabel.lineBreakMode = .byTruncatingTail
@@ -97,6 +99,7 @@ class GFUserInfoHeaderVC: UIViewController {
         ])
     }
     
+    // MARK: - Download Methods
     func downloadAvatarImage() {
         NetworkManager.shared.downloadImage(from: user.avatarUrl) { [weak self] image in
             guard let self = self else { return }
