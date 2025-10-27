@@ -9,17 +9,17 @@ import UIKit
 import SafariServices
 
 extension UIViewController {
-    /// [DEPRACTED] - This is for unstructured concurrency
-//    func presentGFAlertOnMainThread(title: String, message: String, buttonTitle: String) {
-//        // Don't need to do [weak self] in this closure
-//        DispatchQueue.main.async {
-//            let alertVC = GFAlertVC(alertTitle: title, message: message, buttonTitle: buttonTitle)
-//            alertVC.modalPresentationStyle = .overFullScreen
-//            alertVC.modalTransitionStyle = .crossDissolve
-//            
-//            self.present(alertVC, animated: true)
-//        }
-//    }
+    /// NOTE: - This should be used for unstructured concurrency only
+    func presentGFAlertOnMainThread(title: String, message: String, buttonTitle: String) {
+        // Don't need to do [weak self] in this closure
+        DispatchQueue.main.async {
+            let alertVC = GFAlertVC(alertTitle: title, message: message, buttonTitle: buttonTitle)
+            alertVC.modalPresentationStyle = .overFullScreen
+            alertVC.modalTransitionStyle = .crossDissolve
+            
+            self.present(alertVC, animated: true)
+        }
+    }
     
     func presentGFAlert(title: String, message: String, buttonTitle: String) {
         let alertVC = GFAlertVC(alertTitle: title, message: message, buttonTitle: buttonTitle)
