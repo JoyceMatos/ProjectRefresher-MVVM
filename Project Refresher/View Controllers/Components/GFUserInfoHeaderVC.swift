@@ -37,7 +37,7 @@ class GFUserInfoHeaderVC: UIViewController {
     
     // MARK: - Configuaration Methods
     func configureUIElements() {
-        downloadAvatarImage()
+        avatarImageView.downloadImage(fromURLString: user.avatarUrl)
         
         usernameLabel.text = user.login
         nameLabel.text = user.name ?? ""
@@ -97,16 +97,5 @@ class GFUserInfoHeaderVC: UIViewController {
             bioLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -padding),
             bioLabel.heightAnchor.constraint(equalToConstant: 90)
         ])
-    }
-    
-    // MARK: - Download Methods
-    func downloadAvatarImage() {
-        NetworkManager.shared.downloadImage(from: user.avatarUrl) { [weak self] image in
-            guard let self = self else { return }
-            
-            DispatchQueue.main.async {
-                self.avatarImageView.image = image
-            }
-        }
     }
 }
