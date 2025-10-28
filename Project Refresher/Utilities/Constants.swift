@@ -18,5 +18,4 @@ enum Images {
     static let placeholder = UIImage(named: "avatar-placeholder")
     static let ghLogo = UIImage(named: "gh-logo")
     static let emptyStateLogo = UIImage(named: "empty-state-logo")
-
 }
