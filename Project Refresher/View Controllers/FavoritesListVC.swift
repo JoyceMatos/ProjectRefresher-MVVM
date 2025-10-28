@@ -49,7 +49,7 @@ class FavoritesListVC: GFDataLoadingVC {
         showLoadingView()
         
         PersistenceManager.retrieveFavorites { [weak self] result in
-            guard let self = self else { return }
+            guard let self else { return }
             self.dismissLoadingView()
             
             switch result {
@@ -102,8 +102,8 @@ extension FavoritesListVC: UITableViewDataSource, UITableViewDelegate {
         let favorite = favorites[indexPath.row]
         
         PersistenceManager.updateWith(favorite: favorite, actionType: .remove) { [weak self] error in
-            guard let self = self else { return }
-            guard let error = error else {
+            guard let self else { return }
+            guard let error else {
                 favorites.remove(at: indexPath.row)
                 tableView.deleteRows(at: [indexPath], with: .left)
                 
