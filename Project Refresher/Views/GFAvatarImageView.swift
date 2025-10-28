@@ -31,11 +31,11 @@ class GFAvatarImageView: UIImageView {
     
     func downloadImage(fromURLString url: String) {
         Task {
-            image = try await NetworkManager.shared.downloadImage(from: url) ?? placeholderImage
+            image = await NetworkManager.shared.downloadImage(from: url) ?? placeholderImage
         }
         /// [Deprecated] - In favor of structued concurrency
 //        NetworkManager.shared.downloadImage(from: url) { [weak self] image in
-//            guard let self = self else { return }
+//            guard let self else { return }
 //            
 //            DispatchQueue.main.async {
 //                self.image = image
