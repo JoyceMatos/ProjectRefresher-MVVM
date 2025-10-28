@@ -43,3 +43,7 @@ class GFButton: UIButton {
         configuration?.imagePlacement = .leading
     }
 }
+
+#Preview {
+    GFButton(color: .systemBlue, title: "Button", systemImageName: "person")
+}
