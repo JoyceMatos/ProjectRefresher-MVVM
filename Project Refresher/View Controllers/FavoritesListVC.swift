@@ -63,15 +63,35 @@ class FavoritesListVC: GFDataLoadingVC {
     
     // MARK: - UI Methods
     func updateUI(with favorites: [Follower]) {
+        self.favorites = favorites
+        setNeedsUpdateContentUnavailableConfiguration()
+        
+        DispatchQueue.main.async {
+            self.tableView.reloadData()
+            self.view.bringSubviewToFront(self.tableView)
+        }
+        /// [DEPRACATED] In favor of Apple's ContentUnavailableConfiguration Screen
+//        if favorites.isEmpty {
+//            showEmptyStateView(with: "No favorites?\n Add one in the follower screen.", in: self.view)
+//        } else {
+//            self.favorites = favorites
+//            
+//            DispatchQueue.main.async {
+//                self.tableView.reloadData()
+//                self.view.bringSubviewToFront(self.tableView)
+//            }
+//        }
+    }
+    
+    override func updateContentUnavailableConfiguration(using state: UIContentUnavailableConfigurationState) {
         if favorites.isEmpty {
-            showEmptyStateView(with: "No favorites?\n Add one in the follower screen.", in: self.view)
+            var config = UIContentUnavailableConfiguration.empty()
+            config.image = UIImage(systemName: "star")
+            config.text = "No Favorites"
+            config.secondaryText = "Add a favorite on the follower list screen."
+            contentUnavailableConfiguration = config
         } else {
-            self.favorites = favorites
-            
-            DispatchQueue.main.async {
-                self.tableView.reloadData()
-                self.view.bringSubviewToFront(self.tableView)
-            }
+            contentUnavailableConfiguration = nil
         }
     }
 }
@@ -107,9 +127,11 @@ extension FavoritesListVC: UITableViewDataSource, UITableViewDelegate {
                 favorites.remove(at: indexPath.row)
                 tableView.deleteRows(at: [indexPath], with: .left)
                 
-                if favorites.isEmpty {
-                    showEmptyStateView(with: "No favorites?\n Add one in the follower screen.", in: view)
-                }
+                setNeedsUpdateContentUnavailableConfiguration()
+                /// [DEPRACATED] In favor of Apple's ContentUnavailableConfiguration
+//                if favorites.isEmpty {
+//                    showEmptyStateView(with: "No favorites?\n Add one in the follower screen.", in: view)
+//                }
                 
                 return
             }

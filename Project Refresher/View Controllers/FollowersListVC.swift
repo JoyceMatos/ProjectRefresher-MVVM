@@ -198,13 +198,29 @@ class FollowersListVC: GFDataLoadingVC {
         
         self.followers.append(contentsOf: followers)
         
-        if self.followers.isEmpty {
-            let message = "This user doesn't have any followers. Go follow them :)"
-            DispatchQueue.main.async { self.showEmptyStateView(with: message, in: self.view) }
-            return
-        }
+        /// [DEPRACATED] In favor of Apple's ContentUnavailableConfiguration Screen
+//        if self.followers.isEmpty {
+//            let message = "This user doesn't have any followers. Go follow them :)"
+//            DispatchQueue.main.async { self.showEmptyStateView(with: message, in: self.view) }
+//            return
+//        }
         
         self.updateData(on: self.followers)
+        setNeedsUpdateContentUnavailableConfiguration()
+    }
+    
+    override func updateContentUnavailableConfiguration(using state: UIContentUnavailableConfigurationState) {
+        if followers.isEmpty && !isLoadingMoreFollowers {
+            var config = UIContentUnavailableConfiguration.empty()
+            config.image = UIImage(systemName: "person.slash")
+            config.text = "No Followers"
+            config.secondaryText = "This user has no followers. Go follow them :)"
+            contentUnavailableConfiguration = config
+        } else if isSearching && filteredFollowers.isEmpty {
+            contentUnavailableConfiguration = UIContentUnavailableConfiguration.search()
+        } else {
+            contentUnavailableConfiguration = nil
+        }
     }
 }
 
@@ -253,6 +269,7 @@ extension FollowersListVC: UISearchResultsUpdating {
         filteredFollowers = followers.filter { $0.login.lowercased().contains(filter.lowercased()) }
         
         updateData(on: filteredFollowers)
+        setNeedsUpdateContentUnavailableConfiguration()
     }
 }
 
